@@ -32,7 +32,7 @@ Now you can validate options through `NimbleOptions.validate/2`:
 options = [url: "https://example.com"]
 
 NimbleOptions.validate(options, definition)
-#=> {:ok, [url: "https://example.com", connections: 5]}
+#=> {:ok, [connections: 5, url: "https://example.com"]}
 ```
 
 If the options don't match the definition, an error is returned:
@@ -40,10 +40,13 @@ If the options don't match the definition, an error is returned:
 ```elixir
 NimbleOptions.validate([connections: 3], definition)
 {:error,
- %NimbleOptions.ValidationError{
+ #NimbleOptions.ValidationError<
+   key: :url,
    keys_path: [],
-   message: "required option :url not found, received options: [:connections]"
- }}
+   message: "required :url option not found, received options: [:connections]",
+   redact: false,
+   value: nil
+ >}
 ```
 
 `NimbleOptions` is also capable of automatically generating
